@@ -37,7 +37,7 @@ All the above mentioned higher level commands can also be customized using the l
 
 - `pipette.blow_out()` Pushes air out of the pipette at current location. It is also possible to select a location 
 - `pipette.touch_tip()` Touches the tip on 4 sides 
-  - Careful when the pipette is submerged in the well. It starts touching the tip at the current location which could lead to contamination of the pipette itself in a falcon for example. You can specify where it should perform a touchtip and at what speed. `pipette.touch_tip(plate['B3'], v_offset=-2, speed=10)` touches the tip 2 mm below the top of the well B3 on the plate at a speed of 10 mm/s
+  - Careful when the pipette is submerged in the well. It starts touching the tip at the current location which could lead to contamination of the pipette itself in a falcon for example. You can specify where it should perform a touchtip and at what speed. `pipette.touch_tip(plate['B3'], v_offset=-2, speed=10)` touches the tip 2 mm below the top of the well B3 on the plate at a speed of 10 mm/s. If the well is deeper than the tip I would recommend using pipette.move_to(well.top()) before using touch_tip. This way you make sure the pipette itself does not collide with the well walls, but only the tip. 
 
 - `pipette.mix(repetions, volume, location)` Perform a series of `aspirate` and `dispense` commands in a row on a single location
 - `pipette.air_gap(volume, height)`  Aspirates air to prevent liquid from sliding out of the pipette's tip
